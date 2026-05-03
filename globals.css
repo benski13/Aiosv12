@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Geist via @fontsource is heavy at install. Use system stack fallback by default;
+   uncomment the @import if you add @fontsource/geist + @fontsource/geist-mono.
+   For now we rely on CSS-defined Geist (loaded via next/font in layout). */
+
+@layer base {
+  html, body {
+    background: #06080c;
+    color: #f0f4f8;
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+  * { -webkit-tap-highlight-color: transparent; }
+
+  /* Number rendering: tabular for KPIs */
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+@layer components {
+  .panel {
+    @apply bg-panel border border-border rounded-2xl shadow-soft;
+  }
+  .panel-2 {
+    @apply bg-panel-2 border border-border rounded-2xl;
+  }
+  .kpi-num {
+    @apply font-mono tabular-nums tracking-tight text-2xl font-bold;
+  }
+  .label-uppercase {
+    @apply uppercase tracking-[0.14em] text-[10px] font-bold text-ink-muted;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 h-11 rounded-xl
+           border border-border bg-panel-2 text-ink font-semibold text-sm
+           transition-all hover:border-accent active:scale-[0.98];
+  }
+  .btn-primary {
+    @apply bg-gradient-to-br from-accent to-accent-2 text-[#001b16] border-accent
+           shadow-[0_4px_14px_rgba(0,212,170,0.3)] hover:brightness-110;
+  }
+  .btn-war {
+    @apply bg-gradient-to-br from-war to-[#cc1f1f] text-white border-war
+           shadow-glow-red uppercase tracking-wider;
+  }
+  .btn-ghost {
+    @apply bg-transparent text-ink-muted border-border hover:text-ink hover:border-border-2;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 px-3 h-8 rounded-lg border text-xs font-bold;
+  }
+}
+
+/* Scrollbar (subtle) */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #243044; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #34465e; }
